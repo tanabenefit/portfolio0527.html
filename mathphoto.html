@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>写真スライド</title>
+
+  <style>
+    body {
+      text-align: center;
+      font-family: sans-serif;
+      background-color: #f5f5f5;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 40px;
+    }
+    h2 {
+      font-size: 20px;
+text-align: left;
+    }
+
+
+    img {
+      width: 90%;
+      max-width: 600px;
+      border-radius: 12px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 10px 20px;
+      margin: 20px 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      display: block;
+      margin-top: 20px;
+      font-size: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>独自教材</h1>
+
+  <img id="slide" src="文分解.jpeg">
+
+  <div>
+    <button onclick="prevPhoto()">前へ</button>
+    <button onclick="nextPhoto()">次へ</button>
+  </div>
+
+  <p id="counter">1 / 7</p>
+
+  <h2>
+私が塾講師として授業する際には、このような資料を紙面印刷し、生徒に配布して授業を行っておりました。こちらは、解答を白紙で提出してしまう生徒のために、「はじめの一歩」に重点をおいて作成した教材です。満点を目指すのではなく、白紙を回避して生徒の自信を高めることに重点を置きました。
+</h2>
+  <a href="./index.html">トップに戻る</a>
+
+  <script>
+    const photos = [
+   　 "文分解.jpeg",
+   　 "二次関数あ.png",
+      "二次関数い.png",
+      "二次関数う.png",
+      "二次関数え.png",
+      "二次関数お.png",
+      "二次関数か.png",
+    ];
+
+    let currentIndex = 0;
+
+    function showPhoto() {
+      document.getElementById("slide").src = photos[currentIndex];
+      document.getElementById("counter").textContent =
+        (currentIndex + 1) + " / " + photos.length;
+    }
+
+    function nextPhoto() {
+      currentIndex++;
+
+      if (currentIndex >= photos.length) {
+        currentIndex = 0;
+      }
+
+      showPhoto();
+    }
+
+    function prevPhoto() {
+      currentIndex--;
+
+      if (currentIndex < 0) {
+        currentIndex = photos.length - 1;
+      }
+
+      showPhoto();
+    }
+  </script>
+
+</body>
+</html>
